@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+  <title id="title">BuildWhy — Find the first changed build input.</title>
+  <desc id="desc">An example from the demo shows two different local fingerprints for web/index.html before and after an edit.</desc>
+<defs>
+  <g id="wordmark" fill-rule="evenodd">
+    <path transform="translate(0)" d="M0 9H28C46 9 56 17 56 31C56 39 52 46 44 49C54 52 60 58 60 69C60 84 48 92 30 92H0ZM14 22V43H27C37 43 42 40 42 32C42 25 37 22 27 22ZM14 56V79H30C41 79 46 76 46 68C46 60 40 56 29 56Z"/>
+    <path transform="translate(67)" d="M0 32H13V67C13 77 17 81 25 81C35 81 42 74 42 64V32H55V92H42V84C38 90 31 94 23 94C8 94 0 85 0 69Z"/>
+    <path transform="translate(132)" d="M0 32H13V92H0ZM0 11H13V24H0Z"/>
+    <path transform="translate(155)" d="M0 8H13V92H0Z"/>
+    <path transform="translate(176)" d="M44 8H57V92H44V84C40 90 33 94 25 94C10 94 0 81 0 62C0 44 10 30 25 30C33 30 40 34 44 40ZM29 43C19 43 14 51 14 62C14 74 19 81 29 81C39 81 45 74 45 62C45 51 39 43 29 43Z"/>
+    <path transform="translate(240)" d="M0 9H15L29 70L46 23H58L75 70L89 9H104L83 92H69L52 45L35 92H21Z"/>
+    <path transform="translate(348)" d="M0 8H13V41C17 34 24 30 33 30C47 30 55 39 55 55V92H42V58C42 48 38 43 30 43C20 43 13 50 13 60V92H0Z"/>
+    <path transform="translate(409)" d="M0 32H15L31 73L47 32H61L31 106C28 113 23 116 15 116H8V104H12C17 104 19 102 21 98L24 89Z"/>
+  </g>
+  <g id="sheets">
+    <path d="M8 56 49 76 91 55 M8 70 49 90 91 69" fill="none" stroke="#D7F0DF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"/>
+    <path fill="#D7F0DF" d="M5 39 48 17 76 30 59 39 72 45 49 58Z"/>
+    <path fill="#FFBC63" d="M65 39 81 31 96 38 80 47Z"/>
+  </g>
+</defs>
+<rect width="1280" height="640" fill="#102B27"/>
+<use href="#sheets" transform="translate(59 48) scale(0.72)"/>
+<text x="145" y="96" fill="#B1CDBB" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="18" letter-spacing="2">BUILD INPUT DIAGNOSTICS</text>
+<use href="#wordmark" transform="translate(55 155) scale(1.2)" fill="#F5F4E8"/>
+<text x="64" y="378" fill="#F5F4E8" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="48" font-weight="500">Find the first changed</text>
+<text x="64" y="435" fill="#F5F4E8" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="48" font-weight="500">build input.</text>
+<path d="M64 560H602" stroke="#476859" stroke-width="1.5"/>
+<text x="64" y="590" fill="#B1CDBB" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="16" letter-spacing="1.5">LOCAL SNAPSHOT COMPARISON</text>
+<rect x="686" y="52" width="536" height="536" rx="4" fill="#D7F0DF"/>
+<path d="M705 70h17m-17 0v17m498 482h-17m17 0v-17" fill="none" stroke="#81AB94" stroke-width="1.5"/>
+<text x="731" y="110" fill="#466C59" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="17" letter-spacing="2">FILE  /  EXAMPLE</text>
+<text x="730" y="167" fill="#102B27" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="40" font-weight="bold" letter-spacing="-1">web/index.html</text>
+<path d="M730 198H1178" stroke="#9DBCA9" stroke-width="1.5"/>
+<text x="731" y="249" fill="#102B27" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="28" font-weight="bold">Before</text>
+<text x="1178" y="248" fill="#426954" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="20" text-anchor="end">ccb2f41d</text>
+<g fill="#547C65"><rect x="730" y="282.85" width="7" height="32.40" rx="1.4"/><rect x="742" y="282.85" width="7" height="32.40" rx="1.4"/><rect x="754" y="284.80" width="7" height="30.45" rx="1.4"/><rect x="766" y="302.35" width="7" height="12.90" rx="1.4"/><rect x="778" y="277.00" width="7" height="38.25" rx="1.4"/><rect x="790" y="298.45" width="7" height="16.80" rx="1.4"/><rect x="802" y="304.30" width="7" height="10.95" rx="1.4"/><rect x="814" y="280.90" width="7" height="34.35" rx="1.4"/><rect x="826" y="296.50" width="7" height="18.75" rx="1.4"/><rect x="838" y="296.50" width="7" height="18.75" rx="1.4"/><rect x="850" y="282.85" width="7" height="32.40" rx="1.4"/><rect x="862" y="286.75" width="7" height="28.50" rx="1.4"/><rect x="874" y="286.75" width="7" height="28.50" rx="1.4"/><rect x="886" y="302.35" width="7" height="12.90" rx="1.4"/><rect x="898" y="278.95" width="7" height="36.30" rx="1.4"/><rect x="910" y="277.00" width="7" height="38.25" rx="1.4"/><rect x="922" y="300.40" width="7" height="14.85" rx="1.4"/><rect x="934" y="296.50" width="7" height="18.75" rx="1.4"/><rect x="946" y="298.45" width="7" height="16.80" rx="1.4"/><rect x="958" y="296.50" width="7" height="18.75" rx="1.4"/><rect x="970" y="304.30" width="7" height="10.95" rx="1.4"/><rect x="982" y="288.70" width="7" height="26.55" rx="1.4"/><rect x="994" y="294.55" width="7" height="20.70" rx="1.4"/><rect x="1006" y="296.50" width="7" height="18.75" rx="1.4"/><rect x="1018" y="302.35" width="7" height="12.90" rx="1.4"/><rect x="1030" y="280.90" width="7" height="34.35" rx="1.4"/><rect x="1042" y="282.85" width="7" height="32.40" rx="1.4"/><rect x="1054" y="294.55" width="7" height="20.70" rx="1.4"/></g>
+<path d="M730 344H1178" stroke="#9DBCA9" stroke-width="1.5"/>
+<text x="731" y="398" fill="#102B27" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="28" font-weight="bold">After</text>
+<text x="1178" y="398" fill="#102B27" font-family="'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace" font-size="20" text-anchor="end">813a76db</text>
+<g fill="#244E40"><rect x="730" y="438.65" width="7" height="24.60" rx="1.4"/><rect x="742" y="452.30" width="7" height="10.95" rx="1.4"/><rect x="754" y="448.40" width="7" height="14.85" rx="1.4"/><rect x="766" y="434.75" width="7" height="28.50" rx="1.4"/><rect x="778" y="440.60" width="7" height="22.65" rx="1.4"/><rect x="790" y="442.55" width="7" height="20.70" rx="1.4"/><rect x="802" y="428.90" width="7" height="34.35" rx="1.4"/><rect x="814" y="432.80" width="7" height="30.45" rx="1.4"/><rect x="826" y="426.95" width="7" height="36.30" rx="1.4"/><rect x="838" y="430.85" width="7" height="32.40" rx="1.4"/><rect x="850" y="440.60" width="7" height="22.65" rx="1.4"/><rect x="862" y="426.95" width="7" height="36.30" rx="1.4"/><rect x="874" y="450.35" width="7" height="12.90" rx="1.4"/><rect x="886" y="438.65" width="7" height="24.60" rx="1.4"/><rect x="898" y="432.80" width="7" height="30.45" rx="1.4"/><rect x="910" y="440.60" width="7" height="22.65" rx="1.4"/><rect x="922" y="438.65" width="7" height="24.60" rx="1.4"/><rect x="934" y="450.35" width="7" height="12.90" rx="1.4"/><rect x="946" y="448.40" width="7" height="14.85" rx="1.4"/><rect x="958" y="436.70" width="7" height="26.55" rx="1.4"/><rect x="970" y="450.35" width="7" height="12.90" rx="1.4"/><rect x="982" y="434.75" width="7" height="28.50" rx="1.4"/><rect x="994" y="454.25" width="7" height="9.00" rx="1.4"/><rect x="1006" y="436.70" width="7" height="26.55" rx="1.4"/><rect x="1018" y="444.50" width="7" height="18.75" rx="1.4"/><rect x="1030" y="452.30" width="7" height="10.95" rx="1.4"/><rect x="1042" y="428.90" width="7" height="34.35" rx="1.4"/><rect x="1054" y="425.00" width="7" height="38.25" rx="1.4"/></g>
+<path d="M730 509H1178" stroke="#9DBCA9" stroke-width="1.5"/>
+<path d="m730 540 13-7 13 7-13 7Z" fill="#FFBC63" stroke="#75582E" stroke-width="1.5"/>
+<text x="767" y="548" fill="#102B27" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="23" font-weight="bold">Fingerprint changed</text>
+</svg>

@@ -1,0 +1,50 @@
+# Save as .github/workflows/buildwhy-example.yml in a trusted checkout of this repository.
+# It compares this commit's example context with the first parent's, without building either.
+name: Explain changes to the demo build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Materialize the first parent as data, not executable code
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse --verify -q HEAD^ >/dev/null || { echo "Need at least two commits"; exit 1; }
+          git worktree add --detach "$RUNNER_TEMP/previous" HEAD^
+          test -f "$RUNNER_TEMP/previous/examples/demo/context/Dockerfile" || { echo "No demo context in first parent"; exit 1; }
+      - uses: ./
+        id: before
+        with:
+          context: ${{ runner.temp }}/previous/examples/demo/context
+          target: release
+      - uses: ./
+        id: after
+        with:
+          context: examples/demo/context
+          target: release
+      - uses: ./
+        id: why
+        with:
+          mode: compare
+          old: ${{ steps.before.outputs.path }}
+          new: ${{ steps.after.outputs.path }}
+      - name: Display the report (trusted demo fixture only)
+        shell: bash
+        env:
+          REPORT: ${{ steps.why.outputs.path }}
+        run: |
+          set -euo pipefail
+          # Treat report text as data, not as Actions workflow commands.
+          guard="$(python3 -I -c 'import uuid; print(uuid.uuid4().hex)')"
+          printf '::stop-commands::%s\n' "$guard"
+          cat -- "$REPORT"
+          printf '\n::%s::\n' "$guard"

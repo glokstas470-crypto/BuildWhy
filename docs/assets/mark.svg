@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-labelledby="title desc">
+  <title id="title">BuildWhy mark</title>
+  <desc id="desc">Three folded sheets with a detached amber corner on the upper sheet.</desc>
+<defs>
+  <g id="sheets">
+    <path d="M8 56 49 76 91 55 M8 70 49 90 91 69" fill="none" stroke="#D7F0DF" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round"/>
+    <path fill="#D7F0DF" d="M5 39 48 17 76 30 59 39 72 45 49 58Z"/>
+    <path fill="#FFBC63" d="M65 39 81 31 96 38 80 47Z"/>
+  </g>
+</defs>
+<rect width="192" height="192" rx="30" fill="#102B27"/>
+<use href="#sheets" transform="translate(11 1) scale(1.69)"/>
+</svg>

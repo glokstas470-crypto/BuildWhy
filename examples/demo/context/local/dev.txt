@@ -1,0 +1,1 @@
+A synthetic local-only file excluded from the Docker context.

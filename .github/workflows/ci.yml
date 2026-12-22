@@ -1,0 +1,49 @@
+name: BuildWhy checks
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Unit and entry-point tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Exercise this repository as a local composite action
+        id: baseline
+        uses: ./
+        with:
+          context: examples/demo/context
+          target: release
+      - name: Capture a second snapshot
+        id: current
+        uses: ./
+        with:
+          context: examples/demo/context
+          target: release
+      - name: Produce JSON report
+        id: why
+        uses: ./
+        with:
+          mode: compare
+          old: ${{ steps.baseline.outputs.path }}
+          new: ${{ steps.current.outputs.path }}
+          format: json
+      - name: Check the output file
+        env:
+          REPORT: ${{ steps.why.outputs.path }}
+        run: python3 -I -c 'import json, os; assert isinstance(json.load(open(os.environ["REPORT"])), dict)'
+  live-buildx:
+    name: Live Buildx controls (default local daemon)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Five input cases, named COPY evidence and exported bytes
+        run: python3 -B scripts/check_live_buildx.py

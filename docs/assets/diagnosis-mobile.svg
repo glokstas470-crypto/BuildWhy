@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="596" viewBox="0 0 480 596" role="img" aria-labelledby="title desc">
+  <title id="title">Where the change can travel</title>
+  <desc id="desc">One file, web/index.html, changes at the website stage's COPY on line 5. A dashed link indicates potential impact on release, which copies from website on line 8. local/dev.txt is ignored.</desc>
+  <rect width="480" height="596" rx="18" fill="#f6f5ed"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#11342e">
+    <text x="26" y="43" font-size="28" font-weight="700" letter-spacing="-0.7">Where the change can travel</text>
+    <text x="27" y="72" font-family="DejaVu Sans Mono,monospace" font-weight="700" font-size="14" fill="#42655b" letter-spacing="1">DEMO / TARGET: RELEASE</text>
+    <line x1="26" y1="88" x2="454" y2="88" stroke="#c3d0c3"/>
+    <rect x="26" y="108" width="428" height="98" rx="13" fill="#fff2d8" stroke="#b5782c" stroke-width="2"/>
+    <rect x="26" y="246" width="428" height="98" rx="13" fill="#ddefda" stroke="#397560" stroke-width="2"/>
+    <rect x="26" y="393" width="428" height="98" rx="13" fill="#f2f5eb" stroke="#63877a" stroke-width="2" stroke-dasharray="7 5"/>
+    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M54 207v30m-7-8 7 8 7-8" stroke="#8e602b"/>
+      <path d="M54 346v33" stroke="#5c8272" stroke-dasharray="5 6"/>
+      <path d="m47 376 7 8 7-8" stroke="#5c8272"/>
+    </g>
+    <g font-family="DejaVu Sans Mono,monospace" font-weight="700" font-size="28">
+      <text x="46" y="149">web/index.html</text>
+      <text x="46" y="287">website</text>
+      <text x="46" y="434">release</text>
+    </g>
+    <g font-size="19" fill="#39564c">
+      <text x="47" y="183">Input · file fingerprint differs</text>
+      <text x="47" y="321">Consumer · COPY on line 5</text>
+      <text x="47" y="468">Downstream · COPY --from on line 8</text>
+    </g>
+    <text x="79" y="233" font-size="16" fill="#795728">Observed input difference</text>
+    <text x="79" y="375" font-size="16" fill="#426457">Possible effect, not a proven miss</text>
+    <line x1="26" y1="513" x2="454" y2="513" stroke="#c3d0c3"/>
+    <text x="27" y="544" font-weight="700" font-size="15" fill="#486458">Not reported</text>
+    <text x="27" y="572" font-family="DejaVu Sans Mono,monospace" font-size="16" fill="#486458">local/dev.txt<tspan dx="12" font-family="DejaVu Sans,Arial,sans-serif">excluded by .dockerignore</tspan></text>
+  </g>
+</svg>

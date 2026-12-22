@@ -1,0 +1,55 @@
+name: BuildWhy
+description: Compare local Docker build inputs; no registry, daemon, or upload required.
+inputs:
+  mode:
+    description: "snapshot (default), attach-progress, or compare."
+    default: snapshot
+  context:
+    description: Local build context, relative to the calling workspace or absolute.
+    default: "."
+  dockerfile:
+    description: Dockerfile path relative to the build context.
+    default: Dockerfile
+  target:
+    description: Optional build target, matching the actual build.
+  platform:
+    description: Optional platform, matching the actual build.
+  build-args:
+    description: Public build arguments only; one explicit NAME=value per line. Never use secrets.
+  progress:
+    description: Optional path to this build's private buildx rawjson progress file outside the context.
+  snapshot:
+    description: Pre-build snapshot path (attach-progress mode).
+  key-file:
+    description: Optional path outside the context to the same private fingerprint key for both snapshots.
+  old:
+    description: Baseline snapshot path (compare mode).
+  new:
+    description: Current snapshot path (compare mode).
+  format:
+    description: Comparison report format (text or json).
+    default: text
+outputs:
+  path:
+    description: Absolute path to the resulting private snapshot or report, valid in this job.
+    value: ${{ steps.run.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - id: run
+      shell: bash
+      env:
+        BW_MODE: ${{ inputs.mode }}
+        BW_CONTEXT: ${{ inputs.context }}
+        BW_DOCKERFILE: ${{ inputs.dockerfile }}
+        BW_TARGET: ${{ inputs.target }}
+        BW_PLATFORM: ${{ inputs.platform }}
+        BW_BUILD_ARGS: ${{ inputs.build-args }}
+        BW_PROGRESS: ${{ inputs.progress }}
+        BW_SNAPSHOT: ${{ inputs.snapshot }}
+        BW_KEY_FILE: ${{ inputs.key-file }}
+        BW_OLD: ${{ inputs.old }}
+        BW_NEW: ${{ inputs.new }}
+        BW_FORMAT: ${{ inputs.format }}
+        BW_ACTION_PATH: ${{ github.action_path }}
+      run: python3 -I -B "$BW_ACTION_PATH/.github/actions/entry.py"

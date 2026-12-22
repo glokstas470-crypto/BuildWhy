@@ -1,0 +1,28 @@
+name: Request a feature
+description: Describe the build question you cannot answer today.
+title: "Feature: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented examples only. Do not attach real captures, raw build logs, tokens, or internal repository details.
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What question are you trying to answer?
+      description: Describe the decision you need to make and what the current report leaves unclear.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example of useful output
+      description: Give a small invented before-and-after case and the result you would want. Mention which inputs would support that result.
+      placeholder: "When the input changes from … to …, I would like the report to show …"
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround (optional)
+      description: What are you comparing or checking by hand?

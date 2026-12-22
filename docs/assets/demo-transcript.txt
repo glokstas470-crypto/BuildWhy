@@ -1,0 +1,9 @@
+$ python3 -m buildwhy compare baseline.json edited.json
+BuildWhy | target "release"
+Observed changes (not proof of a cache miss).
+First directly observed change in each stage, in Dockerfile order (not runtime order):
+  "website": COPY at line 5 (local inputs changed)
+  "website" COPY, line 5:
+    changed (1): "web/index.html"
+Potentially affected stages: "website", "release"
+Snapshots cannot establish eviction, external input changes, or what an opaque RUN did.

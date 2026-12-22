@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="412" viewBox="0 0 1120 412" role="img" aria-labelledby="title description">
+  <title id="title">BuildWhy evidence map: from an edited file to a dependent stage</title>
+  <desc id="description">In the shipped demo web/index.html differs between captures at the website stage's COPY instruction, line 5. The release stage copies from website on line 8, so it may be affected. This graph does not establish whether a cache miss occurred. local/dev.txt is excluded by .dockerignore.</desc>
+  <rect width="1120" height="412" rx="20" fill="#f6f5ed"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#11342e">
+    <text x="44" y="58" font-size="36" font-weight="700" letter-spacing="-1.1">Where the change can travel</text>
+    <g font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="700" letter-spacing="1.3">
+      <text x="46" y="93" fill="#42655b">DEMO  /  TARGET: RELEASE</text>
+    </g>
+    <line x1="44" y1="116" x2="1076" y2="116" stroke="#c3d0c3"/>
+    <g font-family="DejaVu Sans Mono,monospace" font-size="14" font-weight="700" letter-spacing="1.15">
+      <text x="46" y="156" fill="#835421">01 / INPUT</text>
+      <text x="433" y="156" fill="#265e51">02 / CONSUMER</text>
+      <text x="829" y="156" fill="#45685d">03 / DOWNSTREAM</text>
+    </g>
+    <rect x="44" y="177" width="319" height="104" rx="12" fill="#fff2d8" stroke="#b5782c" stroke-width="2"/>
+    <rect x="432" y="177" width="268" height="104" rx="12" fill="#ddefda" stroke="#397560" stroke-width="2"/>
+    <rect x="827" y="177" width="249" height="104" rx="12" fill="#f2f5eb" stroke="#63877a" stroke-width="2" stroke-dasharray="7 5"/>
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="3">
+      <path d="M364 228h56m-9-7 9 7-9 7" stroke="#8e602b"/>
+      <path d="M701 228h105" stroke="#5c8272" stroke-dasharray="6 7"/>
+      <path d="m806 221 9 7-9 7" stroke="#5c8272"/>
+    </g>
+    <g font-family="DejaVu Sans Mono,monospace" font-size="30" letter-spacing="-0.9" font-weight="700">
+      <text x="64" y="222">web/index.html</text>
+      <text x="453" y="222">website</text>
+      <text x="848" y="222">release</text>
+    </g>
+    <g font-size="20" fill="#3f584e">
+      <text x="65" y="255">File fingerprint differs</text>
+      <text x="454" y="255">COPY · line 5</text>
+      <text x="849" y="255">COPY --from · line 8</text>
+    </g>
+    <text x="44" y="320" font-size="20" fill="#365b4e">Solid: observed input difference.</text>
+    <text x="552" y="320" font-size="20" fill="#365b4e">Dashed: possible effect, not a proven miss.</text>
+    <line x1="44" y1="347" x2="1076" y2="347" stroke="#c3d0c3"/>
+    <text x="45" y="383" font-family="DejaVu Sans Mono,monospace" font-size="17" fill="#486458">
+      <tspan font-weight="700">NOT REPORTED</tspan><tspan dx="13">local/dev.txt</tspan><tspan dx="13" font-family="DejaVu Sans,Arial,sans-serif">excluded by .dockerignore</tspan>
+    </text>
+  </g>
+</svg>

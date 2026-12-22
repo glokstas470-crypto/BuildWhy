@@ -1,0 +1,31 @@
+name: Report a bug
+description: Show one incorrect result with an invented, reproducible example.
+title: "Bug: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public issues are for ordinary bugs. For a suspected security or data exposure issue, use the instructions in SECURITY.md instead. Do not attach snapshots, raw logs, keys, credentials, or CI environment dumps.
+  - type: input
+    id: version
+    attributes:
+      label: BuildWhy version and environment
+      description: Give the version or commit, Python version, and OS family. Include the Buildx version only if relevant.
+      placeholder: "BuildWhy 0.1.0, Python 3.12, Linux"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Use a tiny invented Dockerfile and filenames. Describe the two snapshots, what changed between them, and the command you ran.
+      placeholder: "Example: create app.txt, snapshot, edit it, snapshot again, and compare the two."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and observed behavior
+      description: Name the instruction or path you expected and summarize what appeared instead. Use only your invented example.
+    validations:
+      required: true
