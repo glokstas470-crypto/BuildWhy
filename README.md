@@ -57,6 +57,8 @@ python3 -m buildwhy compare "$records/a.json" "$records/b.json" --format json
 
 Pass the options used by **each real build** when capturing, for example `--dockerfile docker/prod.Dockerfile --target release --platform linux/amd64 --build-arg APP_VERSION`. A bare argument name reads that named environment variable. Record only public build arguments, never credentials. Compare the same effective target with the same BuildWhy version and fingerprint key policy.
 
+In a monorepo, capturing a target that only copies `web/` no longer hashes an unrelated `archives/` directory. No new options are needed. A broad `COPY .` can still require the full context. [Scope and limits](docs/evidence.md#privacy-and-sharing).
+
 For a command available outside this checkout, activate a virtual environment and run `python3 -m pip install .` **from this directory**. Use `buildwhy` in place of `python3 -m buildwhy`.
 
 ## Read the evidence
@@ -104,8 +106,8 @@ These steps run in **one job** after a trusted checkout of this project with `fe
 
 The CLI runs locally without a Docker socket, registry token or telemetry. Snapshots omit file contents and raw command lines, but **do expose matched paths, stage and argument names, and fingerprints**. Keep snapshots and raw build logs private. For sensitive comparisons, use the same random key with `--key-file` on both captures. This makes fingerprint guessing harder; it does not hide filenames or encrypt the report. [Evidence, privacy and supported syntax](docs/evidence.md).
 
-The [hosted verification workflow](https://github.com/glokstas470-crypto/BuildWhy/actions/workflows/ci.yml) passed 92 tests and ten real Docker builds, including warm-cache, timestamp-only and ignored-file controls. See the [verification record](docs/verification.md) for versions, observations and limitations. On a Docker-enabled machine, run `python3 examples/demo/run.py --buildx` to exercise a baseline, an unchanged warm build and the edited build. The
-[release gate](docs/live-buildx.md) adds mtime-only and ignored-file controls
+For the 0.1.0 release, the [hosted verification workflow](https://github.com/glokstas470-crypto/BuildWhy/actions/workflows/ci.yml) passed 92 tests and ten real Docker builds, including warm-cache, timestamp-only and ignored-file controls. See the [verification record](docs/verification.md) for versions, observations and limitations. On a Docker-enabled machine, run `python3 examples/demo/run.py --buildx` to exercise a baseline, an unchanged warm build and the edited build. The
+[release gate](docs/live-buildx.md) adds mtime-only, ignored-file and unused-stage controls
 and checks the specific COPY observations against the exported bytes.
 
 [Contributing](CONTRIBUTING.md) · [Security reporting](SECURITY.md) · [Maintainer launch checklist](docs/github-launch.md) · [MIT license](LICENSE)

@@ -2,7 +2,7 @@
 
 Run `python3 -B scripts/check_live_buildx.py` from a trusted checkout on a disposable Linux host with Python 3.10+, Docker Engine and a **system-installed** Buildx plugin. The [CI workflow](../.github/workflows/ci.yml) runs the same command in its own full `ubuntu-24.04` job. The [official runner image inventory](https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2404-Readme.md) lists the Docker client/server and Buildx. The image changes over time: the gate prints the installed versions, inspected driver/status and reported BuildKit version. It does not assume that inventory data is a passing run.
 
-**Verification status of this distribution:** the offline suite exercised the comparison and evaluator mechanics. The preparation environment did not have a Docker daemon/client; the actual five-case Buildx experiment and GitHub-hosted execution were **not** verified there. Look for a successful `live-buildx` job for the exact revision before treating that revision as live-tested.
+**Verification status of this distribution:** the offline suite exercised the comparison and evaluator mechanics. The preparation environment did not have a Docker daemon/client; the actual six-case Buildx experiment and GitHub-hosted execution were **not** verified there. Look for a successful `live-buildx` job for the exact revision before treating that revision as live-tested.
 
 ## Experiment
 
@@ -14,9 +14,10 @@ The gate copies only the reviewed [public fixture](../examples/demo/context/Dock
 | Warm, unchanged | No observed change | Both named target COPYs explicitly cached + completed; exported page unchanged. |
 | Only included page’s mtime changes | No observed change | Same positive cache evidence; exported page unchanged. |
 | Only ignored `local/dev.txt` contents change | No observed change | Same positive cache evidence; exported page unchanged. |
+| Only `docs/manual.txt` in the independent manual stage changes | No observed change for release | Same positive cache evidence; exported page unchanged. |
 | Included `web/index.html` contents change | One changed path at `website` COPY, line 5; potentially affected: `website`, `release` | Both precise target COPYs completed without `cached=true`; verify the new page bytes in both exported roots. |
 
-These are five cases, **ten solves**: first a direct `--target website` diagnostic probe per case, then a full `--target release` build. This ensures that a pruned intermediate stage in a release build is not mistaken for an observed execution. The probe can warm intermediate cache for the following release solve. Each line of the result distinguishes the probe’s `COPY web/ /site/` from the release build’s `COPY --from=website /site/ /srv/`. It does not claim both observations came from one solve.
+These are six cases, **twelve solves**: first a direct `--target website` diagnostic probe per case, then a full `--target release` build. This ensures that a pruned intermediate stage in a release build is not mistaken for an observed execution. The probe can warm intermediate cache for the following release solve. Each line of the result distinguishes the probe’s `COPY web/ /site/` from the release build’s `COPY --from=website /site/ /srv/`. It does not claim both observations came from one solve.
 
 The script snapshots before either build; only that case’s **release** progress is attached for the subsequent public CLI comparison. The diagnostic code, not the product, checks the named vertices. It accepts exactly the two known fixture instructions by full spelling and scoped target, with optional stage/platform prefixes and step numbers. Updates are joined by vertex digest *within a single solve*. Skipped, failed, ambiguous, malformed or unfinished target vertices cannot count as cache hits. An internal vertex with `cached=true` is never sufficient. The progress parser understands both compact and pretty BuildKit SolveStatus JSON.
 

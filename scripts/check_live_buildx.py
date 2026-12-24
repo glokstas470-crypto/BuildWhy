@@ -14,7 +14,7 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "examples/demo/context"
 PLATFORM = "linux/amd64"
-CASES = ("baseline", "warm", "mtime-only", "ignored-only", "included-edit")
+CASES = ("baseline", "warm", "mtime-only", "ignored-only", "unreachable-only", "included-edit")
 LABELS = {"website": "COPY web/ /site/", "release": "COPY --from=website /site/ /srv/"}
 RECIPE = ("FROM scratch AS manual\nCOPY docs/ /manual/\n\nFROM scratch AS website\n"
           "COPY web/ /site/\n\nFROM scratch AS release\nCOPY --from=website /site/ /srv/\n")
@@ -94,7 +94,7 @@ def target_state(raw: str, target: str) -> str:
 
 
 def check_state(case: str, target: str, observed: str) -> None:
-    if case in ("warm", "mtime-only", "ignored-only") and observed != "cached=true + completed":
+    if case in ("warm", "mtime-only", "ignored-only", "unreachable-only") and observed != "cached=true + completed":
         raise Inconclusive(f"{case}/{target}: no positive cache hit for its completed fixture COPY")
     if case == "included-edit" and observed != "completed without cached=true":
         raise Mismatch(f"{case}/{target}: fresh-content fixture COPY was reported cached")
@@ -148,6 +148,8 @@ def mutate(case: str, context: Path, run_id: str) -> None:
             raise Mismatch("mtime control did not change the stored file timestamp")
     elif case == "ignored-only":
         (context / "local/dev.txt").write_text("Changed ignored fixture note.\n", encoding="ascii")
+    elif case == "unreachable-only":
+        (context / "docs/manual.txt").write_text("Changed only the unused manual stage.\n", encoding="ascii")
     elif case == "included-edit":
         # Different lengths too: do not rely on sub-second incremental file transfer.
         page.write_text(f"Public BuildWhy gate {run_id}: included page now changed.\n", encoding="ascii")
@@ -248,7 +250,7 @@ def live() -> None:
             print(f"{case}: website probe COPY [{states['website']}]; release COPY [{states['release']}]; "
                   f"exports matched; BuildWhy: {prediction}", flush=True)
             last = current
-        print("PASS: five cases, ten local scratch solves, two named COPYs per case, four CLI comparisons.")
+        print("PASS: six cases, twelve local scratch solves, two named COPYs per case, five CLI comparisons.")
         print("The included edit changed the exported bytes; absent cached=true is not a universal miss verdict.")
 
 

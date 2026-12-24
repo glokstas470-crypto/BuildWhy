@@ -58,8 +58,13 @@ needed in snapshots captured by this program. **File names, stage IDs, argument
 names, line numbers, opcodes, opaque-reason codes and equality patterns are not
 secret** to a recipient. A sensitive value in a file or stage *name* can therefore
 be exposed. Metadata for the entire stage graph is captured; matched input names
-are only retained for known dependencies of the captured target. The scanner
-reads nonignored files locally before selecting matching inputs.
+are only retained for known dependencies of the captured target. The scanner uses literal source prefixes of reachable instructions to prune unrelated
+subtrees before hashing. For example, `COPY web/*.html /site/` can skip a sibling
+`archives/` directory but can still read nonmatching files inside `web/`. An
+unanchored source such as `*.html`, a broad `COPY .`, or a very large plan
+falls back to a full nonignored scan. Warnings about links or special files apply
+only to visited candidates. The Dockerfile and active ignore rules are still read;
+unsupported or external sources remain unmodeled, not a reason to infer a cache hit.
 
 Default SHA-256 fingerprints are deterministic: public or low-entropy data can
 be guessed from an unkeyed snapshot. For private comparisons use a high-entropy
@@ -90,7 +95,7 @@ serialized bytes are stable. Report finding and path samples are bounded;
 counts describe the full differences even when names are truncated. Step line
 numbers can refer to the old Dockerfile for a deletion; see `line_source`.
 
-Streaming file hashing costs time proportional to nonignored file bytes. Keep
+Streaming hashing costs time proportional to ordinary file bytes in the visited subtrees. Keep
 unrelated large toolchains/caches out of the context. Limits include 8 MiB per
 Dockerfile, 1 MiB active ignore file, 4,096 ignore rules/characters per pattern,
 160 directory levels, 1 million visited entries, 512 stages, 25,000 instructions

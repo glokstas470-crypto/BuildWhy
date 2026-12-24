@@ -41,7 +41,7 @@ class SyntheticGateTests(unittest.TestCase):
         raw = log(record(name="[internal] load build definition", cached=True, completed=WHEN),
                   record(B, name=WEBSITE, completed=WHEN))
         observed = gate.target_state(raw, "website")
-        for case in ("warm", "mtime-only", "ignored-only"):
+        for case in ("warm", "mtime-only", "ignored-only", "unreachable-only"):
             with self.subTest(case=case), self.assertRaises(gate.Inconclusive):
                 gate.check_state(case, "website", observed)
         self.assertEqual(observed, NOT_REPORTED)
@@ -75,7 +75,7 @@ class SyntheticGateTests(unittest.TestCase):
         with self.assertRaises(gate.Inconclusive):
             gate.target_state("{not json}", "website")
 
-    def test_real_cli_five_way_plan_with_synthetic_build_adapter(self):
+    def test_real_cli_six_way_plan_with_synthetic_build_adapter(self):
         # Real public snapshot/attach-progress/compare subprocesses. ONLY this
         # injected adapter supplies manufactured vertices/exports; it cannot
         # establish anything about an installed Docker engine or its cache.
@@ -98,7 +98,7 @@ class SyntheticGateTests(unittest.TestCase):
             exported.parent.mkdir(parents=True)
             content = (Path(cmd[-1]) / "web/index.html").read_bytes()
             exported.write_bytes(content)
-            positive = case in ("warm", "mtime-only", "ignored-only")
+            positive = case in ("warm", "mtime-only", "ignored-only", "unreachable-only")
             stream = log(record(name=WEBSITE if target == "website" else RELEASE, completed=WHEN,
                                 cached=positive))
             kw["stderr"].write(stream.encode())
@@ -113,7 +113,7 @@ class SyntheticGateTests(unittest.TestCase):
             finally:
                 os.umask(original_umask)
         self.assertEqual(calls, [(c, t) for c in gate.CASES for t in ("website", "release")])
-        self.assertIn("four CLI comparisons", result.getvalue())
+        self.assertIn("five CLI comparisons", result.getvalue())
 
 
 if __name__ == "__main__":

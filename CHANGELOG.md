@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Capturing a narrow target skips unrelated build-context subtrees before file
+  hashing. `COPY .` or a leading wildcard still falls back to the full scan.
+  Existing context, snapshot and compare commands and the snapshot schema are unchanged.
+- Extend the real Buildx gate with an edit confined to an unused stage:
+  two target exports must remain unchanged, with positive cache evidence.
+- [Reproduce the alternating public-CLI benchmark](scripts/bench_target_scan.py):
+  run `python3 scripts/bench_target_scan.py PATH_TO_0.1.0_CHECKOUT .` on Linux or WSL.
+  Its generated fixture contains a 4 KiB site and a 256 MiB unrelated sparse archive;
+  each pair of before/after snapshots must be byte-identical. This measures capture,
+  not Docker build speed. Results depend on the machine and context layout.
+
 ## 0.1.0
 
 BuildWhy compares snapshots from two checkouts or builds. Start with

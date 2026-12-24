@@ -11,6 +11,10 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - name: Check offline Python, documentation and repository assets
+        run: |
+          python3 -B scripts/check.py
+          python3 -B scripts/check_repository.py
       - name: Unit and entry-point tests
         run: python3 -B -m unittest discover -s tests -v
       - name: Exercise this repository as a local composite action
@@ -45,5 +49,5 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Five input cases, named COPY evidence and exported bytes
+      - name: Input controls, named COPY evidence and exported bytes
         run: python3 -B scripts/check_live_buildx.py

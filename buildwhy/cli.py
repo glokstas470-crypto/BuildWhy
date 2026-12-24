@@ -170,7 +170,9 @@ def _capture(args):
                 reachable.add(stage["base_stage"])
             for step in stage["instructions"]:
                 reachable.update(step["deps"])
-    paths, warnings, ignore_digest = scan_context(root, dockerfile)
+    sources_to_scan = (source for stage in stages if stage["id"] in reachable
+                       for step in stage["instructions"] for source in step["sources"])
+    paths, warnings, ignore_digest = scan_context(root, dockerfile, sources=sources_to_scan)
     if read_context_file(root, dockerfile) != raw:
         raise ValueError("Dockerfile changed during capture. Retry with a quiescent checkout.")
     warnings = set(warnings) | set(model["warnings"])

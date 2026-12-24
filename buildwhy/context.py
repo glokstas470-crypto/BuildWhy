@@ -276,7 +276,47 @@ def _could_reinclude(parts, rules):
     return False
 
 
-def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dict[str, str], list[str], str]:
+def _source_pattern(source):
+    if not source:
+        raise ValueError("An empty local source cannot be fingerprinted.")
+    norm = posixpath.normpath("/" + source.lstrip("/")).lstrip("/")
+    return _Pattern(norm) if norm else None
+
+
+def _scan_plan(sources):
+    """Trie of literal prefixes. None means scan everything below this node.
+
+    Wildcards end a prefix, so the optimization can over-read but not omit
+    candidates (including a matching directory's children). Empty {} is a
+    valid plan when a target has no modeled local sources.
+    """
+    if sources is None:
+        return None
+    root = {}
+    nodes = 0
+    for source in sources:
+        pat = _source_pattern(source)
+        if pat is None or not pat.prefix:
+            return None
+        branch = root
+        for part in pat.prefix[:-1]:
+            if part not in branch:
+                branch[part] = {}
+                nodes += 1
+            branch = branch[part]
+            if branch is None:
+                break
+        else:
+            last = pat.prefix[-1]
+            if last not in branch:
+                nodes += 1
+            branch[last] = None
+        if nodes > 32768:
+            return None  # conservative bounded fallback for very large recipes
+    return root
+
+
+def scan_context(root: Path, dockerfile: Path, *, exclude_paths=(), sources=None) -> tuple[dict[str, str], list[str], str]:
     """Return sorted local path fingerprints, safe warnings, and active rules digest.
 
     A relative dockerfile/exclusion is relative to the context. Outside exclusions
@@ -296,6 +336,7 @@ def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dic
             excluded.add(absolute.relative_to(root).as_posix())
     if "." in excluded:
         raise ValueError("Cannot exclude the entire context.")
+    plan = _scan_plan(sources)
     warnings = set()
     result = {}
     try:
@@ -319,7 +360,7 @@ def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dic
             # directory cannot allocate an unbounded list before our quota.
             visited = 0
 
-            def walk(fd, parent_parts, inherited):
+            def walk(fd, parent_parts, inherited, branch):
                 nonlocal visited
                 before = _identity(os.fstat(fd))
                 with os.scandir(fd) as entries:
@@ -327,11 +368,13 @@ def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dic
                         visited += 1
                         if visited > _MAX_ENTRIES:
                             raise ValueError("Context exceeds the visited entry limit; narrow the context.")
-                        visit(fd, parent_parts, inherited, entry.name)
+                        if branch is None or entry.name in branch:
+                            visit(fd, parent_parts, inherited, entry.name,
+                                  None if branch is None else branch[entry.name])
                 if _identity(os.fstat(fd)) != before:
                     raise ValueError("Context changed during traversal; retry with a stable checkout.")
 
-            def visit(fd, parent_parts, inherited, name):
+            def visit(fd, parent_parts, inherited, name, branch):
                 parts = (*parent_parts, name)
                 rel = "/".join(parts)
                 if name == ".git" or rel in excluded:
@@ -348,10 +391,12 @@ def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dic
                     with _directory((name,), fd) as child:
                         if _identity(os.fstat(child)) != _identity(info):
                             raise ValueError("Context changed during directory traversal.")
-                        walk(child, parts, parents)
+                        walk(child, parts, parents, branch)
                     if not ignored or len(result) > previous:
                         result[rel] = _digest(b"d", mode).hexdigest()
                 elif not ignored:
+                    if branch is not None and not stat.S_ISLNK(mode):
+                        return  # only its descendants could match, but this is not a directory
                     if stat.S_ISREG(mode):
                         result[rel] = _regular(fd, name, info, digest=_digest(b"f", mode))
                     elif stat.S_ISLNK(mode):
@@ -366,7 +411,8 @@ def scan_context(root: Path, dockerfile: Path, *, exclude_paths=()) -> tuple[dic
                         warnings.add("Special files were skipped; context coverage is partial.")
 
 
-            walk(root_fd, (), ())
+            if plan is None or plan:
+                walk(root_fd, (), (), plan)
             if read_rules() != raw:
                 raise ValueError("Ignore rules changed during traversal; retry the snapshot.")
     except OSError:
@@ -382,12 +428,7 @@ def select_sources(paths: dict[str, str], sources: list[str], excludes: Iterable
     directory; root candidates also support the documented hom* / *.txt case.
     """
     rules = _rules(excludes, ignore=False)
-    patterns = []
-    for src in sources:
-        if not src:
-            raise ValueError("An empty local source cannot be fingerprinted.")
-        norm = posixpath.normpath("/" + src.lstrip("/")).lstrip("/")
-        patterns.append(_Pattern(norm) if norm else None)
+    patterns = [_source_pattern(src) for src in sources]
 
     @lru_cache(maxsize=8192)
     def matches_root(parts):
